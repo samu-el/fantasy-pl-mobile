@@ -1,97 +1,173 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Fantasy PL Mobile
 
-# Getting Started
+A React Native mobile application for Fantasy Premier League management, providing a 1:1 mobile equivalent of the Fantasy PL web application.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- **Dashboard**: View your team, points, and transfers
+- **Authentication**: Login with FPL credentials
+- **Team Management**: View team formation, captain selection, and available chips
+- **Points Tracking**: Monitor your gameweek and overall performance
+- **Transfers**: Manage free transfers and view suggestions
+- **Cross-Platform**: Works on both iOS and Android
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Architecture
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+This mobile app mirrors the web application's architecture:
 
-```sh
-# Using npm
+- **Frontend**: React Native with TypeScript
+- **State Management**: TanStack React Query for server state, React Context for authentication
+- **Navigation**: React Navigation v7 with bottom tab navigation
+- **Storage**: AsyncStorage for persistent data storage
+- **API Integration**: FastAPI backend integration with automatic token management
+
+## Setup
+
+### Prerequisites
+
+- Node.js >= 18
+- React Native development environment setup
+- For iOS: Xcode and iOS Simulator
+- For Android: Android Studio and Android SDK
+
+### Installation
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+2. Install iOS dependencies (iOS only):
+   ```bash
+   cd ios && pod install && cd ..
+   ```
+
+### Configuration
+
+1. Update the API base URL in `src/services/api.tsx`:
+   ```typescript
+   const API_BASE_URL = 'http://your-backend-url:8000'; // Update this!
+   ```
+
+2. Make sure your backend server is running and accessible from your mobile device/emulator.
+
+## Running the App
+
+### Start the Metro bundler:
+```bash
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
+### Run on Android:
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+### Run on iOS:
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## Development Commands
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+### Code Quality
+```bash
+# Lint code
+npm run lint
 
-## Step 3: Modify your app
+# Fix linting issues
+npm run lint:fix
 
-Now that you have successfully run the app, let's make changes!
+# Type checking
+npm run type-check
+```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+### Testing
+```bash
+# Run tests
+npm test
+```
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## Project Structure
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+```
+fantasy-pl-mobile/
+├── src/
+│   ├── components/        # Reusable UI components
+│   │   └── ui/           # Basic UI components
+│   ├── contexts/         # React context providers
+│   │   ├── AuthContext.tsx      # Authentication state
+│   │   └── QueryProvider.tsx    # React Query setup
+│   ├── navigation/       # Navigation configuration
+│   │   └── AppNavigator.tsx     # Main app navigation
+│   ├── screens/          # App screens/pages
+│   │   ├── LoginScreen.tsx      # Login screen
+│   │   ├── DashboardScreen.tsx  # Main dashboard
+│   │   ├── LeaguesScreen.tsx    # Leagues management
+│   │   ├── FixturesScreen.tsx   # Fixtures and results
+│   │   ├── CommunityScreen.tsx  # Community features
+│   │   └── SettingsScreen.tsx   # App settings
+│   ├── services/         # API integration
+│   │   └── api.tsx              # API client and React Query hooks
+│   ├── types/            # TypeScript type definitions
+│   ├── utils/            # Utility functions
+│   └── hooks/            # Custom React hooks
+├── App.tsx               # Root component
+└── package.json          # Dependencies and scripts
+```
 
-## Congratulations! :tada:
+## Features Implemented
 
-You've successfully run and modified your React Native App. :partying_face:
+### ✅ Completed
+- Authentication flow with FPL credentials
+- Dashboard with team overview, points, and transfers
+- Bottom tab navigation
+- API integration with token management
+- AsyncStorage for persistent data
+- Loading states and error handling
+- Settings screen with logout functionality
 
-### Now what?
+### 🚧 In Progress
+- Full team management (pitch view, player selection)
+- League functionality
+- Fixtures display
+- Community features
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+### 📋 TODO
+- Push notifications for deadlines
+- Offline support
+- Team comparison features
+- Advanced statistics and charts
 
-# Troubleshooting
+## API Integration
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+The mobile app connects to the same FastAPI backend as the web version:
 
-# Learn More
+- **Authentication**: JWT-based with automatic token refresh
+- **Data Caching**: React Query for efficient data management
+- **Offline Support**: AsyncStorage for persisting auth state
+- **Error Handling**: Global error handling with user-friendly messages
 
-To learn more about React Native, take a look at the following resources:
+## Contributing
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+This mobile app is designed to be a 1:1 equivalent of the web application. When adding new features:
+
+1. Ensure TypeScript compliance
+2. Run linter and fix any issues
+3. Test on both iOS and Android
+4. Follow the existing code structure and patterns
+
+## Troubleshooting
+
+If you encounter issues:
+
+1. **Metro bundler issues**: Try clearing cache with `npm start -- --reset-cache`
+2. **Build issues**: Clean and rebuild with `cd android && ./gradlew clean && cd ..` (Android) or clean build folder in Xcode (iOS)
+3. **API connection**: Ensure your backend URL is accessible from your device/emulator
+
+## Backend Requirements
+
+The mobile app requires the same FastAPI backend as the web version:
+- Authentication endpoints (`/auth/login`, `/auth/refresh`)
+- FPL data endpoints (`/fpl/*`)
+- CORS configured for mobile origins
